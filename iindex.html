@@ -1,0 +1,1038 @@
+﻿<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Noshastore| Noshastore</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #d97706;
+            --primary-light: #f59e0b;
+            --primary-dark: #78350f;
+            --gold: #fbbf24;
+            --bg: #0c0a09;
+            --surface: #1c1917;
+            --surface-light: #292524;
+            --text: #f5f5f4;
+            --text-muted: #a8a29e;
+            --white: #ffffff;
+            --radius: 12px;
+            --shadow: 0 4px 20px rgba(0,0,0,0.5);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Vazirmatn', sans-serif;
+        }
+        
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+        
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 4px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #1c1917 0%, #451a03 100%);
+            color: var(--white);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .logo i {
+            color: var(--gold);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: rgba(255,255,255,0.9);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            right: 0;
+            background: var(--gold);
+            transition: width 0.3s;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        .hero {
+            margin-top: 70px;
+            background: linear-gradient(135deg, #292524 0%, #78350f 50%, #92400e 100%);
+            color: white;
+            padding: 6rem 0 4rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: rgba(251, 191, 36, 0.05);
+            border-radius: 50%;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+        
+        .hero h1 span {
+            color: var(--gold);
+        }
+        
+        .hero p {
+            font-size: 1.25rem;
+            opacity: 0.95;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.875rem 2rem;
+            border-radius: 50px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        
+        .btn-primary {
+            background: var(--gold);
+            color: #451a03;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(251, 191, 36, 0.3);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            color: var(--text);
+            border: 2px solid rgba(245, 245, 244, 0.3);
+            margin-right: 1rem;
+        }
+        
+        .btn-outline:hover {
+            background: rgba(245, 245, 244, 0.1);
+            border-color: var(--text);
+        }
+        
+        section {
+            padding: 5rem 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--gold);
+            margin-bottom: 3rem;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--gold);
+            margin: 1rem auto 0;
+            border-radius: 2px;
+        }
+        
+        .about {
+            background: var(--surface);
+        }
+        
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            font-size: 1.1rem;
+            color: var(--text-muted);
+        }
+        
+        .about-content p {
+            margin-bottom: 1.5rem;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+        
+        .feature-card {
+            background: var(--surface-light);
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .feature-card i {
+            font-size: 2rem;
+            color: var(--primary-light);
+            margin-bottom: 1rem;
+        }
+        
+        .feature-card h3 {
+            font-size: 1rem;
+            color: var(--text);
+        }
+        
+        .products-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .btn-add {
+            background: var(--primary);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--radius);
+            cursor: pointer;
+            font-weight: 700;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s;
+        }
+        
+        .btn-add:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        
+        .product-card {
+            background: var(--surface);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+            position: relative;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+        }
+        
+        .product-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            background: #292524;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #57534e;
+        }
+        
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .product-body {
+            padding: 1.5rem;
+        }
+        
+        .product-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+        }
+        
+        .product-desc {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        
+        .product-actions {
+            display: flex;
+            gap: 0.5rem;
+            padding: 0 1.5rem 1.5rem;
+        }
+        
+        .btn-delete {
+            background: #7f1d1d;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.875rem;
+            font-weight: 600;
+            flex: 1;
+            transition: background 0.3s;
+        }
+        
+        .btn-delete:hover {
+            background: #991b1b;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--text-muted);
+            grid-column: 1 / -1;
+        }
+        
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #44403c;
+        }
+        
+        .contact {
+            background: linear-gradient(to bottom, var(--bg), #1c1917);
+        }
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .contact-card {
+            background: var(--surface);
+            padding: 2rem;
+            border-radius: var(--radius);
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+        }
+        
+        .contact-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .contact-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin: 0 auto 1.5rem;
+        }
+        
+        .contact-card h3 {
+            font-size: 1.25rem;
+            color: var(--text);
+            margin-bottom: 0.5rem;
+        }
+        
+        .contact-card a {
+            color: var(--primary-light);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            word-break: break-all;
+        }
+        
+        .contact-card p {
+            color: var(--text-muted);
+            margin-top: 0.5rem;
+        }
+        
+        footer {
+            background: #0c0a09;
+            color: var(--text-muted);
+            text-align: center;
+            padding: 2rem 0;
+        }
+        
+        footer strong {
+            color: var(--gold);
+        }
+        
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(4px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+        
+        .modal-overlay.active {
+            display: flex;
+        }
+        
+        .modal {
+            background: var(--surface);
+            border-radius: var(--radius);
+            width: 100%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            animation: modalSlide 0.3s ease;
+        }
+        
+        @keyframes modalSlide {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .modal-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #44403c;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-header h2 {
+            font-size: 1.25rem;
+            color: var(--text);
+        }
+        
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-muted);
+            transition: color 0.3s;
+        }
+        
+        .modal-close:hover {
+            color: #ef4444;
+        }
+        
+        .modal-body {
+            padding: 1.5rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text);
+            font-size: 0.95rem;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.875rem;
+            background: #292524;
+            border: 2px solid #44403c;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+            font-family: inherit;
+            color: var(--text);
+        }
+        
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: #78716c;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        .file-hint {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 0.25rem;
+        }
+        
+        .btn-submit {
+            width: 100%;
+            background: var(--primary);
+            color: white;
+            padding: 1rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .btn-submit:hover {
+            background: var(--primary-dark);
+        }
+        
+        .password-hint {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-top: 1rem;
+        }
+        
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--surface-light);
+            color: var(--text);
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            z-index: 3000;
+            opacity: 0;
+            transition: all 0.4s;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                right: 0;
+                left: 0;
+                background: #1c1917;
+                flex-direction: column;
+                padding: 1rem;
+                gap: 1rem;
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .btn-outline {
+                margin-right: 0;
+                margin-top: 1rem;
+            }
+            
+            .products-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <i class="fas fa-leaf"></i>
+                    <span>نوشا استور</span>
+                </div>
+                <button class="mobile-menu-btn" onclick="toggleMenu()">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#home">صفحه اصلی</a></li>
+                    <li><a href="#products">محصولات</a></li>
+                    <li><a href="#about">درباره ما</a></li>
+                    <li><a href="#contact">تماس با ما</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>به <span>نوشا استور</span> خوش آمدید</h1>
+            <p>   واردات و تأمین محصولات تجهیزات کلینیکی با ضمانت اصالت و کیفیت   </p>
+
+            <p> برای اطلاع از قیمت تماس بگیرید</p>
+            <div>
+                <a href="#products" class="btn btn-primary">
+                    <i class="fas fa-shopping-bag"></i>
+                    مشاهده محصولات
+                </a>
+                <a href="#contact" class="btn btn-outline">
+                    <i class="fas fa-phone"></i>
+                    تماس با ما
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <div class="container">
+            <h2 class="section-title">درباره نوشا استور</h2>
+            <div class="about-content">
+                <p>
+                    نزدیک به ۴ سال است که در حوزه واردات و تأمین نوزونت فعالیت می‌کنیم. 🌱
+                    <br><br>
+                    ما یک تیم کوچک اما متعهد و حرفه‌ای هستیم که در این سال‌ها افتخار همکاری با بسیاری از پزشکان، کلینیک‌ها و متخصصان مطرح را داشته‌ایم. هدف ما همیشه ارائه محصولات اصل، باکیفیت و همراهی صادقانه با مشتریان بوده است.
+                    <br><br>
+                    اعتماد شما بزرگ‌ترین سرمایه ماست و هر روز تلاش می‌کنیم با خدمات بهتر، پاسخگوی این اعتماد باشیم.
+                </p>
+                
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <i class="fas fa-history"></i>
+                        <h3>۴ سال تجربه</h3>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-user-md"></i>
+                        <h3>همکاری با پزشکان و مراکز معتبر</h3>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-shield-alt"></i>
+                        <h3>تضمین اصالت کالا</h3>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-headset"></i>
+                        <h3>پشتیبانی و مشاوره تخصصی</h3>
+                    </div>
+                </div>
+                
+                <p style="margin-top: 2rem; font-weight: 600; color: var(--primary);">
+                    ✨ خوشحالیم که بخشی از مسیر زیبایی و مراقبت شما هستیم.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="products">
+        <div class="container">
+            <div class="products-header">
+                <h2 class="section-title" style="margin: 0; text-align: right;">محصولات ما</h2>
+                <button class="btn-add" onclick="openAdmin()">
+                    <i class="fas fa-plus"></i>
+                    افزودن محصول جدید
+                </button>
+            </div>
+            
+            <div class="products-grid" id="productsGrid">
+                <!-- Products will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">تماس با ما</h2>
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <h3>شماره تماس اول</h3>
+                    <a href="tel:+989129403948">۰۹۱۲۹۴۰۳۹۴۸</a>
+                    <p>مشاوره و ثبت سفارش</p>
+                </div>
+                
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fas fa-phone-alt"></i>
+                    </div>
+                    <h3>شماره تماس دوم</h3>
+                    <a href="tel:+989205443136">۰۹۲۰۵۴۴۳۱۳۶</a>
+                    <p>مشاوره و ثبت سفارش</p>
+                </div>
+                
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fab fa-instagram"></i>
+                    </div>
+                    <h3>اینستاگرام ما</h3>
+                    <a href="https://instagram.com/Noshaclinic" target="_blank">@Noshaclinic</a>
+                    <p>آخرین محصولات و تخفیف‌ها</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>تمامی حقوق محفوظ است | <strong>نوشا استور</strong> | ۲۰۲۶</p>
+        </div>
+    </footer>
+
+    <div class="modal-overlay" id="modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="modalTitle">ورود به پنل مدیریت</h2>
+                <button class="modal-close" onclick="closeModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Dynamic content -->
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast">عملیات با موفقیت انجام شد!</div>
+
+    <script>
+        const DB_NAME = 'NoshastoreDB';
+        const STORE_NAME = 'products';
+        let dbPromise = null;
+        const ADMIN_PASS = 'noshastore';
+        
+        function openDB() {
+            if (dbPromise) return dbPromise;
+            dbPromise = new Promise((resolve, reject) => {
+                const request = indexedDB.open(DB_NAME, 1);
+                request.onerror = () => reject(request.error);
+                request.onsuccess = (e) => resolve(e.target.result);
+                request.onupgradeneeded = (e) => {
+                    const db = e.target.result;
+                    if (!db.objectStoreNames.contains(STORE_NAME)) {
+                        db.createObjectStore(STORE_NAME, { keyPath: 'id', autoIncrement: true });
+                    }
+                };
+            });
+            return dbPromise;
+        }
+        
+        async function getProducts() {
+            const db = await openDB();
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(STORE_NAME, 'readonly');
+                const store = tx.objectStore(STORE_NAME);
+                const req = store.getAll();
+                req.onsuccess = () => resolve(req.result);
+                req.onerror = () => reject(req.error);
+            });
+        }
+        
+        async function saveProducts(products) {
+            const db = await openDB();
+            const tx = db.transaction(STORE_NAME, 'readwrite');
+            const store = tx.objectStore(STORE_NAME);
+            await new Promise((resolve, reject) => {
+                const req = store.clear();
+                req.onsuccess = () => resolve();
+                req.onerror = () => reject(req.error);
+            });
+            for (const p of products) {
+                await new Promise((resolve, reject) => {
+                    const req = store.add(p);
+                    req.onsuccess = () => resolve();
+                    req.onerror = () => reject(req.error);
+                });
+            }
+        }
+        
+        async function deleteProduct(id) {
+            if (!confirm('آیا از حذف این محصول اطمینان دارید؟')) return;
+            const db = await openDB();
+            const tx = db.transaction(STORE_NAME, 'readwrite');
+            const store = tx.objectStore(STORE_NAME);
+            await new Promise((resolve, reject) => {
+                const req = store.delete(id);
+                req.onsuccess = () => resolve();
+                req.onerror = () => reject(req.error);
+            });
+            await renderProducts();
+            showToast('محصول حذف شد');
+        }
+        
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+        
+        async function renderProducts() {
+            const grid = document.getElementById('productsGrid');
+            const products = await getProducts();
+            
+            if (products.length === 0) {
+                grid.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-box-open"></i>
+                        <h3>هنوز محصولی اضافه نشده</h3>
+                        <p>برای افزودن اولین محصول روی دکمه «افزودن محصول جدید» کلیک کنید</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            grid.innerHTML = products.map((p) => `
+                <div class="product-card">
+                    <div class="product-img">
+                        ${p.image ? `<img src="${p.image}" alt="${p.name}" loading="lazy">` : '<i class="fas fa-image fa-3x"></i>'}
+                    </div>
+                    <div class="product-body">
+                        <h3 class="product-title">${escapeHtml(p.name)}</h3>
+                        <p class="product-desc">${escapeHtml(p.description)}</p>
+                    </div>
+                    <div class="product-actions">
+                        <button class="btn-delete" onclick="deleteProduct(${p.id})">
+                            <i class="fas fa-trash"></i> حذف
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+        
+        function openAdmin() {
+            const modal = document.getElementById('modal');
+            const body = document.getElementById('modalBody');
+            document.getElementById('modalTitle').textContent = 'ورود به پنل مدیریت';
+            
+            body.innerHTML = `
+                <div class="form-group">
+                    <label>رمز عبور مدیریت</label>
+                    <input type="password" id="adminPass" placeholder="رمز عبور را وارد کنید">
+                </div>
+                <button class="btn-submit" onclick="checkPassword()">ورود</button>
+                <p class="password-hint">رمز پیش‌فرض: noshastore</p>
+            `;
+            
+            modal.classList.add('active');
+            setTimeout(() => document.getElementById('adminPass')?.focus(), 100);
+        }
+        
+        function checkPassword() {
+            const pass = document.getElementById('adminPass').value;
+            if (pass === ADMIN_PASS) {
+                showAddForm();
+            } else {
+                showToast('رمز عبور اشتباه است!');
+            }
+        }
+        
+        function showAddForm() {
+            document.getElementById('modalTitle').textContent = 'افزودن محصول جدید';
+            document.getElementById('modalBody').innerHTML = `
+                <div class="form-group">
+                    <label>نام محصول</label>
+                    <input type="text" id="prodName" placeholder="مثلاً: کرم نوزونت ریچ">
+                </div>
+                <div class="form-group">
+                    <label>توضیحات محصول</label>
+                    <textarea id="prodDesc" placeholder="توضیحات کامل محصول..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>عکس محصول</label>
+                    <input type="file" id="prodFile" accept="image/*">
+                    <p class="file-hint">عکس را از گالری انتخاب کنید (حجم کمتر از 500 کیلوبایت بهتر است)</p>
+                </div>
+                <div class="form-group" style="margin-top: 1rem;">
+                    <label>یا لینک عکس (اختیاری)</label>
+                    <input type="url" id="prodUrl" placeholder="https://example.com/image.jpg">
+                    <p class="file-hint">اگر عکس در اینترنت دارید، لینک آن را اینجا بگذارید</p>
+                </div>
+                <button class="btn-submit" onclick="saveProduct()">ذخیره محصول</button>
+            `;
+        }
+        
+        async function saveProduct() {
+            const name = document.getElementById('prodName').value.trim();
+            const desc = document.getElementById('prodDesc').value.trim();
+            const fileInput = document.getElementById('prodFile');
+            const urlInput = document.getElementById('prodUrl').value.trim();
+            
+            if (!name || !desc) {
+                showToast('لطفاً نام و توضیحات را پر کنید');
+                return;
+            }
+            
+            const handleSave = async (imageData) => {
+                const products = await getProducts();
+                products.unshift({
+                    id: Date.now(),
+                    name: name,
+                    description: desc,
+                    image: imageData || '',
+                    date: new Date().toISOString()
+                });
+                await saveProducts(products);
+                await renderProducts();
+                closeModal();
+                showToast('محصول با موفقیت اضافه شد!');
+            };
+            
+            if (urlInput) {
+                await handleSave(urlInput);
+            } else if (fileInput.files && fileInput.files[0]) {
+                const reader = new FileReader();
+                reader.onload = async function(e) {
+                    await handleSave(e.target.result);
+                };
+                reader.readAsDataURL(fileInput.files[0]);
+            } else {
+                await handleSave('');
+            }
+        }
+        
+        function closeModal() {
+            document.getElementById('modal').classList.remove('active');
+        }
+        
+        document.getElementById('modal').addEventListener('click', function(e) {
+            if (e.target === this) closeModal();
+        });
+        
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+        
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('navLinks').classList.remove('active');
+            });
+        });
+        
+        document.addEventListener('DOMContentLoaded', async () => {
+            await openDB();
+            await renderProducts();
+        });
+    </script>
+</body>
+</html>
